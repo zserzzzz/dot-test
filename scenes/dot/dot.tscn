@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://djj6xrfes46q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jddhn"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_10unq"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="Gradient" id="Gradient_tyayw"]
+colors = PackedColorArray(0, 0, 1, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y1unb"]
+gradient = SubResource("Gradient_tyayw")
+
+[node name="Dot" type="Node2D"]
+
+[node name="phy" type="RigidBody2D" parent="."]
+
+[node name="coll" type="CollisionShape2D" parent="phy"]
+shape = SubResource("CircleShape2D_jddhn")
+
+[node name="mesh" type="MeshInstance2D" parent="."]
+mesh = SubResource("SphereMesh_10unq")
+texture = SubResource("GradientTexture1D_y1unb")
